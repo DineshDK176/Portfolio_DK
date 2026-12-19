@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   plugins: [react()],  // removed lovable-tagger
+  base: '/Portfolio_DK/'
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
