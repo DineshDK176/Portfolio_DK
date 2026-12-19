@@ -12,16 +12,19 @@ const About = () => {
           <div className="glass-card rounded-2xl p-6 sm:p-8 md:p-12 space-y-8">
             <div className="space-y-4">
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                I am a <span className="text-primary font-semibold">3D Blender designer</span> currently 
-                pursuing my 3rd year of <span className="text-accent font-semibold">B.E. in Electrical and Electronics Engineering</span> at 
-                Tamilnadu College of Engineering. I'm deeply passionate about 3D design, programming, 
+                I am a <span className="text-primary font-semibold">3D Blender Designer &amp; Game Developer</span> currently 
+                pursuing my Final Year of <span className="text-accent font-semibold">B.E. in Electrical and Electronics Engineering</span> at 
+                Tamilnadu College of Engineering. I'm deeply passionate about 3D design, video editing, pixel art, 
                 and game development.
               </p>
               
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                My journey in technology is driven by creativity and a love for building things that 
-                people enjoy. Whether it's crafting immersive 3D models, developing engaging games, 
-                or writing clean code, I strive to blend artistry with technical excellence.
+                I work with <span className="text-foreground font-medium">Blender</span>,{" "}
+                <span className="text-foreground font-medium">Godot (GDScript)</span>,{" "}
+                <span className="text-foreground font-medium">Premiere Pro</span>,{" "}
+                <span className="text-foreground font-medium">Photoshop</span>, and{" "}
+                <span className="text-foreground font-medium">Aseprite</span> to craft engaging games, 3D visuals, and creative media. 
+                Whether it's modeling assets, editing videos, or bringing classic games back to life, I strive to blend artistry with technical excellence.
               </p>
             </div>
 

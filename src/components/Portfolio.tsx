@@ -9,17 +9,27 @@ import pottiImage from "@/assets/Potti Game.png";
 import beerBottleImage from "@/assets/Bottle_Render_all.jpg";
 import teaKadaiImage from "@/assets/Tea Shop.jpg";
 import watchImage from "@/assets/Watch.jpg";
+import diamondRushImage from "@/assets/diamond-rush-remastered.png";
 
 interface Project {
   title: string;
   subtitle?: string;
+  status?: string;
   description: string;
   image: string;
-  link: string;
+  link?: string;
   tags: string[];
 }
 
 const projects: Project[] = [
+  {
+    title: "Diamond Rush - Remastered",
+    subtitle: "Gameloft Game Remake",
+    status: "In Progress",
+    description: "Currently recreating Gameloft's classic puzzle-adventure game Diamond Rush, bringing back its iconic explorer and temple challenges with refreshed pixel art.",
+    image: diamondRushImage,
+    tags: ["Godot", "Pixel Art", "Game Remake"],
+  },
   {
     title: "SDAW - Desktop Assistant",
     description: "A basic AI assistant application for Windows, created to help users automate simple tasks and improve productivity.",
@@ -89,14 +99,8 @@ const Portfolio = () => {
         </p>
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {displayedProjects.map((project, index) => (
-            <a
-              key={project.title}
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block"
-            >
+          {displayedProjects.map((project, index) => {
+            const card = (
               <Card
                 className="glass-card overflow-hidden group hover:border-primary/50 transition-all duration-300 h-full"
                 style={{ animationDelay: `${index * 0.1}s` }}
@@ -108,9 +112,16 @@ const Portfolio = () => {
                     className="w-full h-48 sm:h-56 object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
-                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ExternalLink className="w-5 h-5" />
-                  </div>
+                  {project.status && (
+                    <span className="absolute top-3 left-3 px-3 py-1 text-xs font-medium rounded-full bg-primary/90 text-primary-foreground backdrop-blur-sm border border-white/15">
+                      {project.status}
+                    </span>
+                  )}
+                  {project.link && (
+                    <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ExternalLink className="w-5 h-5" />
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-6 space-y-4">
@@ -135,8 +146,24 @@ const Portfolio = () => {
                   </div>
                 </div>
               </Card>
-            </a>
-          ))}
+            );
+
+            return project.link ? (
+              <a
+                key={project.title}
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                {card}
+              </a>
+            ) : (
+              <div key={project.title} className="block">
+                {card}
+              </div>
+            );
+          })}
         </div>
 
         {projects.length > 3 && (
