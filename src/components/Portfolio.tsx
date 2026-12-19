@@ -6,8 +6,20 @@ import sdawImage from "@/assets/ai-interface.png";
 import carImage from "@/assets/Car_design.jpeg";
 import eggImage from "@/assets/Logo_HB.png";
 import pottiImage from "@/assets/Potti Game.png";
+import beerBottleImage from "@/assets/Bottle_Render_all.jpg";
+import teaKadaiImage from "@/assets/Tea Shop.jpg";
+import watchImage from "@/assets/Watch.jpg";
 
-const projects = [
+interface Project {
+  title: string;
+  subtitle?: string;
+  description: string;
+  image: string;
+  link: string;
+  tags: string[];
+}
+
+const projects: Project[] = [
   {
     title: "SDAW - Desktop Assistant",
     description: "A basic AI assistant application for Windows, created to help users automate simple tasks and improve productivity.",
@@ -35,6 +47,30 @@ const projects = [
     image: pottiImage,
     link: "https://github.com/DineshDK176/Potti-Games",
     tags: ["React", "Game Store", "Web App"],
+  },
+  {
+    title: "Beer Bottle",
+    subtitle: "Blender",
+    description: "A 3D bottle render created in Blender featuring textured glass materials, warm studio lighting, and detailed modeling components.",
+    image: beerBottleImage,
+    link: "https://github.com/DineshDK176/Beer_Bottle",
+    tags: ["Blender", "3D Modeling", "Lighting"],
+  },
+  {
+    title: "Tea-Kadai",
+    subtitle: "Blender",
+    description: "A stylized isometric 3D diorama of a classic local tea shop ('DK Tea Kadai') modeled and rendered in Blender.",
+    image: teaKadaiImage,
+    link: "https://github.com/DineshDK176/Tea-Kadai---Blender",
+    tags: ["Blender", "3D Modeling", "Isometric"],
+  },
+  {
+    title: "Watch",
+    subtitle: "Blender",
+    description: "A sleek minimalist wristwatch 3D model created in Blender with clean matte materials, metallic buckle details, and studio shadows.",
+    image: watchImage,
+    link: "https://github.com/DineshDK176/Watch",
+    tags: ["Blender", "3D Modeling", "Product Render"],
   },
 ];
 
@@ -78,7 +114,12 @@ const Portfolio = () => {
                 </div>
 
                 <div className="p-6 space-y-4">
-                  <h3 className="text-lg sm:text-xl font-semibold">{project.title}</h3>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-semibold">{project.title}</h3>
+                    {project.subtitle && (
+                      <p className="text-sm text-primary font-medium mt-0.5">{project.subtitle}</p>
+                    )}
+                  </div>
                   <p className="text-muted-foreground text-sm leading-relaxed">
                     {project.description}
                   </p>
